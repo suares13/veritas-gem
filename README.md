@@ -110,7 +110,6 @@ Modern engineering teams face a dual-front crisis: **accelerated software delive
 
 1. **Clone the repository:**
    ```bash
-   git clone
    git clone https://github.com/suares13/veritas-gem.git
    cd veritas-gem
    ```
