@@ -110,7 +110,8 @@ Modern engineering teams face a dual-front crisis: **accelerated software delive
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/suares13/veritas-gem.git](https://github.com/suares13/veritas-gem.git)
+   git clone
+   git clone https://github.com/suares13/veritas-gem.git
    cd veritas-gem
    ```
 
@@ -159,7 +160,7 @@ jobs:
         run: |
           TARGET_FILE=$(git diff --name-only origin/main...HEAD | head -n 1)
           [ -z "$TARGET_FILE" ] && exit 0
-          curl -sS -X POST "[https://veritas-gem.vercel.app/api/analyze](https://veritas-gem.vercel.app/api/analyze)" \
+          curl -sS -X POST "https://veritas-gem.vercel.app/api/analyze" \
             -H "Content-Type: application/json" \
             -d "{\"mode\": \"$AUDIT_MODE\", \"input\": $(jq -Rs . < "$TARGET_FILE")}" \
             | jq -e ".score >= ($MIN_TRUST_SCORE | tonumber)"
@@ -173,10 +174,22 @@ jobs:
 * **Styling & UI:** Tailwind CSS, Lucide Icons (Enterprise Dark Monospace UI)
 * **AI & Structured Reasoning:** Google Gemini API (`@google/genai` SDK) with strict JSON Schema validation and resilient multi-model fallback
 * **Security & Privacy Architecture:** Ephemeral server-side execution, zero-persistence API design, client-side LGPD-compliant storage
+——-
+
+## `// 08. Roadmap & Contributing`
+
+`veritas-gem` is actively maintained as an open-source project beyond its initial GenHacks 2026 release. Planned milestones include:
+
+* **Multi-File CI/CD Auditing:** Expand the GitHub Actions gate to audit full Pull Request diffs rather than a single changed file.
+* **Automated Test Suite:** Add unit and integration test coverage for the LCS diff engine, JSON schema validation, and API fallback logic.
+* **Local CLI Wrapper:** Ship a lightweight CLI package (`npx veritas-gem`) for pre-commit DevSecOps checks.
+* **Extensible Provider Layer:** Abstract the auditing core to support pluggable LLM providers while preserving strict structured-output validation.
+
+Contributions, bug reports, and new compliance rulesets are welcome! Feel free to open an [Issue](https://github.com/suares13/veritas-gem/issues) or submit a Pull Request.
 
 ---
 
-## `// 08. Author & Research Context`
+## `// 09. Author & Research Context`
 
 Developed by **Victória Suares** (`@suares13`) — Software Engineering undergraduate, AI Intern, and Scientific Initiation Researcher (PIBIC) focusing on **Fair, Transparent, and Ethical AI in Algorithmic Systems**, **GRC (Governance, Risk, and Compliance)**, and **Threat Intelligence**.
 
