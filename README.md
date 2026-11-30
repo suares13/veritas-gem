@@ -174,7 +174,9 @@ jobs:
 * **Styling & UI:** Tailwind CSS, Lucide Icons (Enterprise Dark Monospace UI)
 * **AI & Structured Reasoning:** Google Gemini API (`@google/genai` SDK) with strict JSON Schema validation and resilient multi-model fallback
 * **Security & Privacy Architecture:** Ephemeral server-side execution, zero-persistence API design, client-side LGPD-compliant storage
-——-
+* 
+
+---
 
 ## `// 08. Roadmap & Contributing`
 
