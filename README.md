@@ -22,7 +22,8 @@
 [Core Capabilities](#-03-enterprise-capabilities) •
 [Compliance Matrix](#-04-security--governance-matrix) •
 [Quick Start](#-05-local-deployment) •
-[CI/CD Gate](#-06-devsecops-cicd-integration)
+[CI/CD Gate](#-06-devsecops-cicd-integration) •
+[Roadmap](#-08-roadmap--contributing)
 
 </div>
 
@@ -81,15 +82,15 @@ Modern engineering teams face a dual-front crisis: **accelerated software delive
 
 ## `// 03. Enterprise Capabilities`
 
-* **Live Cloud Deployment:** Hosted on Vercel at [veritas-gem.vercel.app](https://veritas-gem.vercel.app) for instant browser testing.
-* **Dual-Domain Inspection Engine:** Seamlessly switch between **Code Security (OWASP)** for source code/configuration files and **AI Governance (NIST / LLM)** for system prompts and automated decision policies.
-* **Offensive Red Team PoC Generator:** Automatically synthesizes a pre-remediation Proof of Concept (`requests` Python exploit script or adversarial prompt injection payload) to validate threat vectors before patching.
-* **Native Line-by-Line Diff Viewer:** Built-in Longest Common Subsequence (LCS) dynamic programming diff engine highlighting removed unsafe lines (`-`) and injected secure lines (`+`) alongside a clean patch view.
-* **Agentic Patch Refinement (Interactive Co-Auditor):** Context-aware conversational loop allowing developers to request architectural changes (e.g., *"Convert to strict TypeScript with Zod"*, *"Add Helmet & rate-limiting"*, *"Enforce dual human sign-off"*) without reintroducing vulnerabilities.
-* **Server-Side GitHub Repository & File Fetcher:** Bypasses browser CORS limitations to pull source files or auto-discover inspectable code directly from public GitHub repository URLs.
-* **One-Click DevSecOps CI/CD Gate Generator:** Exports a ready-to-use GitHub Actions workflow (`.github/workflows/veritas-gem.yml`) that blocks Pull Requests if the Gemini Trust Score drops below `80/100`.
-* **Privacy-First Local Audit History (LGPD Compliant):** Zero-database ephemeral API processing paired with client-side `localStorage` persistence for restoring recent inspections without exposing sensitive artifacts to external storage.
-* **Real-Time Execution Telemetry & Markdown Export:** Tracks active Gemini engine, execution latency (ms), and line scope, with 1-click export to structured `.md` compliance reports.
+- **Live Cloud Deployment:** Hosted on Vercel at [veritas-gem.vercel.app](https://veritas-gem.vercel.app) for instant browser testing.
+- **Dual-Domain Inspection Engine:** Seamlessly switch between **Code Security (OWASP)** for source code/configuration files and **AI Governance (NIST / LLM)** for system prompts and automated decision policies.
+- **Offensive Red Team PoC Generator:** Automatically synthesizes a pre-remediation Proof of Concept (`requests` Python exploit script or adversarial prompt injection payload) to validate threat vectors before patching.
+- **Native Line-by-Line Diff Viewer:** Built-in Longest Common Subsequence (LCS) dynamic programming diff engine highlighting removed unsafe lines (`-`) and injected secure lines (`+`) alongside a clean patch view.
+- **Agentic Patch Refinement (Interactive Co-Auditor):** Context-aware conversational loop allowing developers to request architectural changes (e.g., *"Convert to strict TypeScript with Zod"*, *"Add Helmet & rate-limiting"*, *"Enforce dual human sign-off"*) without reintroducing vulnerabilities.
+- **Server-Side GitHub Repository & File Fetcher:** Bypasses browser CORS limitations to pull source files or auto-discover inspectable code directly from public GitHub repository URLs.
+- **One-Click DevSecOps CI/CD Gate Generator:** Exports a ready-to-use GitHub Actions workflow (`.github/workflows/veritas-gem.yml`) that blocks Pull Requests if the Gemini Trust Score drops below `80/100`.
+- **Privacy-First Local Audit History (LGPD Compliant):** Zero-database ephemeral API processing paired with client-side `localStorage` persistence for restoring recent inspections without exposing sensitive artifacts to external storage.
+- **Real-Time Execution Telemetry & Markdown Export:** Tracks active Gemini engine, execution latency (ms), and line scope, with 1-click export to structured `.md` compliance reports.
 
 ---
 
@@ -108,8 +109,8 @@ Modern engineering teams face a dual-front crisis: **accelerated software delive
 ## `// 05. Local Deployment`
 
 ### Prerequisites
-* **Node.js** `v18.17+` or `v20+`
-* A valid **Google Gemini API Key** ([Google AI Studio](https://aistudio.google.com/))
+- **Node.js** `v18.17+` or `v20+`
+- A valid **Google Gemini API Key** ([Google AI Studio](https://aistudio.google.com/))
 
 ### Installation
 
@@ -174,17 +175,30 @@ jobs:
 
 ## `// 07. Tech Stack`
 
-* **Frontend & Routing:** Next.js 16 (App Router), React 19, TypeScript
-* **Styling & UI:** Tailwind CSS, Lucide Icons (Enterprise Dark Monospace UI)
-* **AI & Structured Reasoning:** Google Gemini API (`@google/genai` SDK) with strict JSON Schema validation and resilient multi-model fallback
-* **Security & Privacy Architecture:** Ephemeral server-side execution, zero-persistence API design, client-side LGPD-compliant storage
+- **Frontend & Routing:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling & UI:** Tailwind CSS, Lucide Icons (Enterprise Dark Monospace UI)
+- **AI & Structured Reasoning:** Google Gemini API (`@google/genai` SDK) with strict JSON Schema validation and resilient multi-model fallback
+- **Security & Privacy Architecture:** Ephemeral server-side execution, zero-persistence API design, client-side LGPD-compliant storage
 
 ---
 
-## `// 08. Author & Research Context`
+## `// 08. Roadmap & Contributing`
+
+`veritas-gem` is actively maintained as an open-source project beyond its initial GenHacks 2026 release. Planned milestones include:
+
+- **Multi-File CI/CD Auditing:** Expand the GitHub Actions gate to audit full Pull Request diffs rather than a single changed file.
+- **Automated Test Suite:** Add unit and integration test coverage for the LCS diff engine, JSON schema validation, and API fallback logic.
+- **Local CLI Wrapper:** Ship a lightweight CLI package (`npx veritas-gem`) for pre-commit DevSecOps checks.
+- **Extensible Provider Layer:** Abstract the auditing core to support pluggable LLM providers while preserving strict structured-output validation.
+
+Contributions, bug reports, and new compliance rulesets are welcome! Feel free to open an [Issue](https://github.com/suares13/veritas-gem/issues) or submit a Pull Request.
+
+---
+
+## `// 09. Author & Research Context`
 
 Developed by **Victória Suares** (`@suares13`) — Software Engineering undergraduate, AI Intern, and Scientific Initiation Researcher (PIBIC) focusing on **Fair, Transparent, and Ethical AI in Algorithmic Systems**, **GRC (Governance, Risk, and Compliance)**, and **Threat Intelligence**.
 
-* **GitHub:** [@suares13](https://github.com/suares13)
-* **Live App:** [veritas-gem.vercel.app](https://veritas-gem.vercel.app)
-* **License:** Distributed under the [MIT License](./LICENSE).
+- **GitHub:** [@suares13](https://github.com/suares13)
+- **Live App:** [veritas-gem.vercel.app](https://veritas-gem.vercel.app)
+- **License:** Distributed under the [MIT License](./LICENSE).
